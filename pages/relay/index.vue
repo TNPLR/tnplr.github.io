@@ -3184,11 +3184,15 @@ import replaceSuitSigns from '~/modules/replaceSuitSigns';
 import genTOC from '~/modules/genTOC';
 const article = useTemplateRef('Article');
 const toc = useState('toc');
-const title = useState('title');
 const topic = useState('topic');
 
+usePageSeo({
+  title: 'Relay 制度：開叫與未受競叫的後續',
+  description: '介紹 Relay 制度的開叫架構、有限開叫、梅花開叫後續、滿貫叫牌與阻塞開叫。',
+  canonicalPath: '/relay/',
+});
+
 onMounted(() => {
-  title.value = "Relay 制度";
   topic.value = "Röle Sistemi";
   replaceSuitSigns(article.value);
   genTOC(toc);

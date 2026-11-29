@@ -1,31 +1,25 @@
-<script setup>
+<script setup lang="ts">
 import textAuction from '~/modules/textAuction';
+import type { Call, NameOfCall } from '~/type/type';
 const showDouble = ref(false);
 const showReDouble = ref(false);
 const showAlert = defineModel('showAlert', {default: false});
-const selectedLevel = defineModel('selectedLevel', { default: undefined});
+const selectedLevel = defineModel<number>('selectedLevel');
 const maxHiddenBid = ref('');
 const showInput = defineModel('showInput', {default: false});
 const inputText = defineModel('inputText', {default: ""});
-const alert = defineModel('alert', {default: false});
-const auction = defineModel('auction', {default: []});
+const alert = defineModel<boolean>('alert', {default: false});
+const auction = defineModel<Call[]>('auction', {default: () => []});
 
-const props = defineProps({
-    onClick: {
-        type: Function,
-        default() {
-            return 0;
-        }
-    },
-    showOnClick: {
-        type: Function,
-        default(bid) {
-            return textAuction(bid);
-        }
-    },
+withDefaults(defineProps<{
+    onClick?: (bid: NameOfCall) => void;
+    showOnClick?: (bid: NameOfCall) => string;
+}>(), {
+    onClick: () => {},
+    showOnClick: textAuction,
 });
 
-const bidbutton = ref([
+const bidbutton = ref<{ name: NameOfCall; display: boolean }[]>([
     {name: "1C", display: true},
     {name: "1D", display: true},
     {name: "1H", display: true},
@@ -65,15 +59,15 @@ const bidbutton = ref([
 
 const minLevel = ref(1);
 
-function hidBid(maxbid) {
+function hidBid(maxbid: string) {
     const i = bidbutton.value.findIndex(x => x.name === maxbid);
     bidbutton.value.slice(0, i+1).forEach(bid => {bid.display = false;});
     bidbutton.value.slice(i+1).forEach(bid => {bid.display = true;});
     minLevel.value = Math.floor((i+1)/5+1);
 }
 
-function lockBidButton(auction) {
-    if (auction === undefined || auction.length == 0) {
+function lockBidButton(auction: Call[]) {
+    if (auction.length === 0) {
         maxHiddenBid.value = '';
         showDouble.value = false;
         showReDouble.value = false;
@@ -83,22 +77,22 @@ function lockBidButton(auction) {
     // 1 is the previous bidder
     let doubled = 0;
     let redoubled = 0;
-    let maxbid_i = undefined;
+    let maxbid_i = 0;
     let maxbid = undefined; 
 
-    for (let i = 0; i < tmp_auction.length; i++) {
-        if (tmp_auction[i].name == "P") {
+    for (const [i, bid] of tmp_auction.entries()) {
+        if (bid.name == "P") {
             continue;
         }
-        if (tmp_auction[i].name == "X") {
+        if (bid.name == "X") {
             doubled = i + 1;
             continue;
         }
-        if (tmp_auction[i].name == "XX") {
+        if (bid.name == "XX") {
             redoubled = i + 1;
             continue
         }
-        maxbid = tmp_auction[i].name;
+        maxbid = bid.name;
         maxbid_i = i + 1;
         break;
     }

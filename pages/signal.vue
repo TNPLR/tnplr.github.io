@@ -138,10 +138,14 @@ import replaceSuitSigns from '~/modules/replaceSuitSigns';
 import genTOC from '~/modules/genTOC';
 const article = useTemplateRef('Article');
 const toc = useState('toc');
-const title = useState('title');
+
+usePageSeo({
+  title: '橋牌防禦信號：首攻與跟牌',
+  description: '以牌張範例說明首攻選擇、長短門出牌與跟牌信號，幫助同伴判斷防禦方向。',
+  canonicalPath: '/signal/',
+});
 
 onMounted(() => {
-  title.value = "防禦信號";
   replaceSuitSigns(article.value);
   genTOC(toc);
 });

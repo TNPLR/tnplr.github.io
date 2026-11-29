@@ -4,56 +4,20 @@ import textAuction from '~/modules/textAuction';
 import suitSign from '~/modules/suitSign';
 
 const board_num = defineModel<number>('board_num', {default: 1});
-const auction = defineModel<Call[]>('auction', {default: []});
+const auction = defineModel<Call[]>('auction', {default: () => []});
 const lastBid = defineModel<string>('lastBid', {default: "?"});
 const colorLastBid = defineModel<string>('colorLastBid', {default: "#e0fee0"});
 
 const seatHeader = computed(() => {
-    let ret = [
-        {name: "North", vulnerable: false},
-        {name: "East", vulnerable: false},
-        {name: "South", vulnerable: false},
-        {name: "West", vulnerable: false},
+    const boardIndex = (board_num.value - 1) & 0xF;
+    const northSouth = [1, 3, 4, 6, 9, 11, 12, 14].includes(boardIndex);
+    const eastWest = [2, 3, 5, 6, 8, 9, 12, 15].includes(boardIndex);
+    return [
+        {name: "North", vulnerable: northSouth},
+        {name: "East", vulnerable: eastWest},
+        {name: "South", vulnerable: northSouth},
+        {name: "West", vulnerable: eastWest},
     ];
-    switch ((board_num.value - 1) & 0xF) {
-        case 0:
-        case 7:
-        case 10:
-        case 13:
-            ret[0].vulnerable = false;
-            ret[1].vulnerable = false;
-            ret[2].vulnerable = false;
-            ret[3].vulnerable = false;
-            break;
-        case 1:
-        case 4:
-        case 11:
-        case 14:
-            ret[0].vulnerable = true;
-            ret[1].vulnerable = false;
-            ret[2].vulnerable = true;
-            ret[3].vulnerable = false;
-            break;
-        case 2:
-        case 5:
-        case 8:
-        case 15:
-            ret[0].vulnerable = false;
-            ret[1].vulnerable = true;
-            ret[2].vulnerable = false;
-            ret[3].vulnerable = true;
-            break;
-        case 3:
-        case 6:
-        case 9:
-        case 12:
-            ret[0].vulnerable = true;
-            ret[1].vulnerable = true;
-            ret[2].vulnerable = true;
-            ret[3].vulnerable = true;
-            break;
-    }
-    return ret;
 });
 </script>
 

@@ -28,8 +28,13 @@ import type { TocElement } from '~/type/type';
 const article = useTemplateRef<HTMLElement>('Article');
 const toc = useState<TocElement[]>('toc');
 
-const title = useState<string>('title');
 const topic = useState<string>('topic');
+
+usePageSeo({
+  title: '精準制：梅花開叫與後續',
+  description: '精準制的一梅花開叫及自然叫品後續約定草稿。',
+  robots: 'noindex, follow',
+});
 
 onMounted(() => {
   if (article.value !== null) {
@@ -37,7 +42,6 @@ onMounted(() => {
   }
   genTOC(toc);
   topic.value = "Precision";
-  title.value = "Precision Club";
 });
 </script>
 <style scoped>

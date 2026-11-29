@@ -13,11 +13,15 @@ import replaceSuitSigns from '~/modules/replaceSuitSigns';
 import genTOC from '~/modules/genTOC';
 const article = useTemplateRef('Article');
 const toc = useState('toc');
-const title = useState('title');
 const topic = useState('topic');
 
+usePageSeo({
+  title: 'Relay 制度：防禦性叫牌',
+  description: '介紹對手先開叫時的防禦性叫牌原則，包括爭叫、賭倍與阻塞叫品的選擇。',
+  canonicalPath: '/relay/defense/',
+});
+
 onMounted(() => {
-  title.value = "Relay 防禦叫"
   topic.value = "防禦叫約定"
   replaceSuitSigns(article.value);
   genTOC(toc);

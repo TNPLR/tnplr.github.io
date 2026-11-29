@@ -100,14 +100,18 @@ import genTOC from '~/modules/genTOC';
 const article = useTemplateRef('Article');
 const toc = useState('toc');
 
-const title = useState('title');
 const topic = useState('topic');
+
+usePageSeo({
+  title: 'Lebensohl 約定叫與競叫應用',
+  description: '介紹對手干擾一無王開叫時如何使用 Lebensohl，分辨直接叫牌與經由二無王的後續。',
+  canonicalPath: '/lebensohl/',
+});
 
 onMounted(() => {
   replaceSuitSigns(article.value);
   genTOC(toc);
   topic.value = "Tự Nhiên Chế";
-  title.value = "CMBC 自然制";
 });
 </script>
 <style scoped>

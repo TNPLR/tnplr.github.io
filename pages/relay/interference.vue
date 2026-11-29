@@ -138,10 +138,14 @@ import replaceSuitSigns from '~/modules/replaceSuitSigns';
 import genTOC from '~/modules/genTOC';
 const article = useTemplateRef('Article');
 const toc = useState('toc');
-const title = useState('title');
+
+usePageSeo({
+  title: 'Relay 制度：對手介入時的競叫處理',
+  description: '說明 Relay 制度遇到對手競叫時的處理原則，以及同伴開叫一梅花後的叫牌約定。',
+  canonicalPath: '/relay/interference/',
+});
 
 onMounted(() => {
-  title.value = "Relay 競叫"
   replaceSuitSigns(article.value);
   genTOC(toc);
 });
