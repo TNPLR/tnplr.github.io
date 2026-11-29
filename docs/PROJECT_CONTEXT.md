@@ -6,8 +6,8 @@
 
 網站提供臺灣橋牌玩家繁體中文叫牌教學、制度文章及互動練習。
 
-- `package.json` 使用 Nuxt `^4.6.4`、Vue `^3.5.44`、Vue Router `^5.4.0`，開發依賴為 TypeScript 與 vue-tsc。
-- `package-lock.json` 目前鎖定 Nuxt 4.6.4、Vue 3.5.45、Vue Router 5.5.1、TypeScript 5.9.3、vue-tsc 3.3.14；宣告範圍與鎖定版本需分開理解。
+- `package.json` 使用 Nuxt `^4.7.0`、Vue `^3.5.44`、Vue Router `^5.4.0`，開發依賴為 TypeScript 與 vue-tsc。
+- `package-lock.json` 目前鎖定 Nuxt 4.7.0、Nuxt CLI 4.1.0、Nitro 2.14.0、Vue 3.5.46、Vue Router 5.5.1、TypeScript 5.9.3、vue-tsc 3.3.14；宣告範圍與鎖定版本需分開理解。
 - `nuxt.config.ts` 設定 `srcDir: '.'` 保留根目錄的 Nuxt 3 目錄結構、`ssr: true`、停用 DevTools 並載入全域 CSS。`npm run generate` 在建置時預渲染 HTML，預渲染失敗會中止建置。主要頁面可由站內連結探索，首頁及未加入導覽的工具與精準制路由另行明列。文章的花色轉換與目錄生成在瀏覽器掛載後執行。
 - 沒有實作後端 API、帳號系統或資料庫；`server/` 只有 TypeScript 設定。
 
