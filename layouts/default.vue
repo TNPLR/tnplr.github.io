@@ -1,8 +1,17 @@
-<script setup>
+<script setup lang="ts">
+import type { TocElement } from "~/type/type";
+
 const topbuttonshow = ref(false);
 const tocExpanded = ref(true);
 
-const toc = useState('toc');
+const toc = useState<TocElement[]>('toc', () => []);
+const router = useRouter();
+
+// Clear the previous article's headings before the new page mounts.
+watch(() => router.currentRoute.value.path, () => {
+  toc.value = [];
+}, { flush: 'sync' });
+
 function goToTop() {
   document.body.scrollTop = 0; // For Safari
   document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
@@ -17,13 +26,13 @@ function scrollCheck() {
 }
 
 onMounted(() => {
-  if (process.client) {
+  if (import.meta.client) {
     window.addEventListener("scroll", scrollCheck);
   }
 });
 
 onUnmounted(() => {
-  if (process.client) {
+  if (import.meta.client) {
     window.removeEventListener("scroll", scrollCheck);
   }
 });
@@ -32,7 +41,7 @@ onUnmounted(() => {
 
 <template>
   <header>
-    <h1 class="topic"><NuxtLink to="/">CMBC 醫橋橋牌教學</NuxtLink></h1>
+    <h1 class="topic"><NuxtLink to="/cmbc/">CMBC 醫橋橋牌教學</NuxtLink></h1>
   </header>
   <button id="topbutton" v-on:click="goToTop" v-show="topbuttonshow"><img style="width: 28px;" src="/arrow_upward.svg" alt="up arrow"></button>
   <div>
@@ -53,28 +62,28 @@ onUnmounted(() => {
             <li class="dropdown">
                 <a href="javascript:void(0)" class="dropbtn">Relay制度</a>
                 <div class="dropdown-content">
-                    <NuxtLink to="/relay">未受競叫叫牌</NuxtLink>
-                    <NuxtLink to="/relay/interference">競叫</NuxtLink>
-                    <NuxtLink to="/relay/defense">防禦叫牌</NuxtLink>
-                    <NuxtLink to="/signal">防禦信號</NuxtLink>
+                    <NuxtLink to="/relay/">未受競叫叫牌</NuxtLink>
+                    <NuxtLink to="/relay/interference/">競叫</NuxtLink>
+                    <NuxtLink to="/relay/defense/">防禦叫牌</NuxtLink>
+                    <NuxtLink to="/signal/">防禦信號</NuxtLink>
                 </div>
             </li>
             <li class="dropdown">
                 <a href="javascript:void(0)" class="dropbtn">自然制</a>
                 <div class="dropdown-content">
-                    <NuxtLink to="/beginner">新手教學</NuxtLink>
-                    <NuxtLink to="/cmbc">CMBC自然制</NuxtLink>
-                    <NuxtLink to="/natural">特殊自然制</NuxtLink>
+                    <NuxtLink to="/beginner/">新手教學</NuxtLink>
+                    <NuxtLink to="/cmbc/">CMBC自然制</NuxtLink>
+                    <NuxtLink to="/natural/">特殊自然制</NuxtLink>
                 </div>
             </li>
             <li class="dropdown">
                 <a href="javascript:void(0)" class="dropbtn">競叫主題</a>
                 <div class="dropdown-content">
-                    <NuxtLink to="/double_topics">有關於Double</NuxtLink>
-                    <NuxtLink to="/lebensohl">Lebensohl</NuxtLink>
+                    <NuxtLink to="/double_topics/">有關於Double</NuxtLink>
+                    <NuxtLink to="/lebensohl/">Lebensohl</NuxtLink>
                 </div>
             </li>
-            <li><NuxtLink to="/story">練習區</NuxtLink></li>
+            <li><NuxtLink to="/story/">練習區</NuxtLink></li>
         </ul>
     </div>
   <section :class="{ 'toc-collapsed': !tocExpanded }">

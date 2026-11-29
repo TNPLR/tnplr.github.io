@@ -134,15 +134,16 @@ const cardCount = computed(() => {
     return spades.value.length + hearts.value.length + diamonds.value.length + clubs.value.length;
 });
 
-const title = useState('title');
-onMounted(() => {
-    title.value = "Quest生成器";
+usePageSeo({
+  title: '橋牌叫牌題庫產生器',
+  description: '輸入手牌、叫序與答案解說，計算牌張及大牌點，並複製題目或下載題庫。',
+  robots: 'noindex, follow',
 });
 </script>
 
 <template>
     <header>
-        <h1 class="topic"><NuxtLink to="/">QuestGen</NuxtLink></h1>
+        <h1 class="topic"><NuxtLink to="/cmbc/">QuestGen</NuxtLink></h1>
         題庫：<select id="questlib" v-model="selectedQuestType">
             <option v-for="x in allStories">{{ x.name }}</option></select>
         <button @click="download">下載題目</button>
@@ -178,7 +179,7 @@ onMounted(() => {
         <p>總牌張數： {{ cardCount }}</p>
         <p>總題數： {{ questList.length }}</p>
     </div>
-    <bidding-box v-bind:on-click="auctionClicked" showAlert="true" showInput="true" v-model:inputText="input_text" v-model:alert="alert" v-model:auction="auction"/>
+    <bidding-box v-bind:on-click="auctionClicked" :show-alert="true" :show-input="true" v-model:inputText="input_text" v-model:alert="alert" v-model:auction="auction"/>
     <auction-box v-model:auction="auction" v-model:board_num="board_num"/>
     <h3>Answer: <span v-html="textAuction(answer as NameOfCall)"></span></h3>
     <div class="maingrid" v-for="(exp, key) in explanation" :key="key">

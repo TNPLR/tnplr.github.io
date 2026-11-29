@@ -1,7 +1,7 @@
 <template>
     <article ref="Article">
         <div><h2>前言</h2>
-            <p><NuxtLink to="/beginner">新手教學</NuxtLink></p>
+            <p><NuxtLink to="/beginner/">新手教學</NuxtLink></p>
             <p>橋牌是一個打牌和叫牌都很重要的遊戲。對我而言，叫牌又是特別地引人入勝。叫牌的規則很少，大概只有花色與NT的大小順序、不能叫超過7線，Double、Redouble等等的簡易規則。本文介紹的是「約定」，不是「規則」。原則上，想怎麼約定都行，而本文是提供學習者（尤其是臺大醫學院橋藝社社員）一個入門用的制度，簡單而強大，提供一個良好的基礎，並希望讀者能喜歡上橋牌這個遊戲。</p>
             <div data-glossary-definitions><h3>術語</h3>
                 <dl>
@@ -1303,19 +1303,24 @@
 <script setup lang="ts">
 import replaceSuitSigns from '~/modules/replaceSuitSigns';
 import genTOC from '~/modules/genTOC';
+import type { TocElement } from '~/type/type';
 import { cmbcGlossary } from '~/utils/cmbcGlossary';
 
 const article = useTemplateRef('Article');
-const toc = useState('toc');
+const toc = useState<TocElement[]>('toc', () => []);
 
-const title = useState('title');
 const topic = useState('topic');
+
+usePageSeo({
+  title: 'CMBC 自然制橋牌叫牌教學',
+  description: '學習 CMBC 自然制的開叫、答叫、再叫、競叫與防禦信號，並查閱常用橋牌術語。',
+  canonicalPath: '/cmbc/',
+});
 
 onMounted(() => {
   if (!article.value) return;
   replaceSuitSigns(article.value);
   genTOC(toc);
   topic.value = "Tự Nhiên Chế";
-  title.value = "CMBC 自然制";
 });
 </script>

@@ -2,26 +2,29 @@
 import suitSign from "~/modules/suitSign";
 import textAuction from "~/modules/textAuction";
 import allStories from "~/modules/quest.json";
-import type { NameOfCall, Quest } from "~/type/type";
+import type { NameOfCall, QuestLib } from "~/type/type";
 
 definePageMeta({
-    title: '叫牌練習區',
     layout: 'custom'
 });
 
-const quest = ref<Quest>(allStories[0]["quests"][0] as Quest);
-const Explanation = ref(["", "", "?"]);
+const stories = allStories as QuestLib;
+const firstQuest = stories[0]?.quests[0];
+if (!firstQuest) {
+    throw new Error("開叫題庫缺少預設題目");
+}
+const quest = ref(firstQuest);
+const Explanation = ref<[string, string, string]>(["", "", "?"]);
 const selectedLevel = ref<number | undefined>(undefined);
 const selectedQuestType = ref("開叫");
 const selectedQuest = ref(1);
-const qtCookie = useCookie<keyof typeof allStories | string | undefined>('questtype');
+const qtCookie = useCookie<string | undefined>('questtype');
 const qCookie = useCookie<number>('questnumber');
 const explanationType = ref(0);
-const title = useState('title');
 
-const selectedQuestTypeIndex = computed(() => {
-    return allStories.findIndex(x => x.name === selectedQuestType.value);
-});
+const selectedQuestions = computed(() =>
+    stories.find(x => x.name === selectedQuestType.value)?.quests ?? []
+);
 
 
 const explanationColor = computed(() => {
@@ -45,9 +48,9 @@ function showExplanation(bid: NameOfCall) {
     } else {
         explanationType.value = 1;
     }
-    if (quest.value.answers[bid] !== undefined && quest.value.answers[bid] !== "") {
-        Explanation.value[1] = quest.value.answers[bid];
-        Explanation.value[1] = suitSign(Explanation.value[1]);
+    const explanation = quest.value.answers[bid];
+    if (explanation) {
+        Explanation.value[1] = suitSign(explanation);
     } else if (quest.value.correct === bid) {
         Explanation.value[1] = "答案正確！";
     } else {
@@ -56,11 +59,14 @@ function showExplanation(bid: NameOfCall) {
 }
 
 function changeQuest() {
+    const nextQuest = selectedQuestions.value[selectedQuest.value - 1];
+    if (!nextQuest) return;
+
+    quest.value = nextQuest;
     Explanation.value[0] = "";
     Explanation.value[1] = "";
     Explanation.value[2] = "?";
     explanationType.value = 0;
-    quest.value = allStories[selectedQuestTypeIndex.value]["quests"][selectedQuest.value-1] as Quest;
 
     qtCookie.value = selectedQuestType.value;
     qCookie.value = selectedQuest.value;
@@ -68,17 +74,21 @@ function changeQuest() {
     selectedLevel.value = undefined;
 }
 
+usePageSeo({
+  title: '橋牌自然制叫牌練習區',
+  description: '選擇開叫、答叫或再叫等題組，根據手牌與叫序作答，並查看各題的叫品解說。',
+  canonicalPath: '/story/',
+});
+
 onMounted(() => {
-    if (qtCookie.value !== undefined) {
-        const questtypeindex = allStories.findIndex(x => x.name === selectedQuestType.value);
-        if (questtypeindex !== -1) {
-            selectedQuestType.value = qtCookie.value as string;
-            if (typeof qCookie.value === "number" && qCookie.value < allStories[questtypeindex].quests.length) {
-                selectedQuest.value = qCookie.value;
-            }
+    const savedCategory = stories.find(x => x.name === qtCookie.value);
+    if (savedCategory?.quests.length) {
+        selectedQuestType.value = savedCategory.name;
+        const savedNumber = qCookie.value;
+        if (Number.isInteger(savedNumber) && savedNumber >= 1 && savedNumber <= savedCategory.quests.length) {
+            selectedQuest.value = savedNumber;
         }
     }
-    title.value = "自然制練習區";
     changeQuest();
 });
 
@@ -87,19 +97,19 @@ onMounted(() => {
 <template id="storytemplate">
     <header class="headergrid">
         <div class="storyopt">
-            <NuxtLink to="/">叫牌練習區</NuxtLink>
+            <NuxtLink to="/cmbc/">叫牌練習區</NuxtLink>
         </div>
         <div class="storyopt" id="qtypeopt">
             題庫：<select id="questlib" v-on:change="selectedQuest = 1; changeQuest();" v-model="selectedQuestType">
-                <option v-for="x in allStories">{{ x.name }}</option></select>
+                <option v-for="x in stories">{{ x.name }}</option></select>
         </div>
         <div class="storyopt">
             題目：<select id="questno" v-on:change="changeQuest()" v-model="selectedQuest">
-                <option v-for="(q, index) in allStories[selectedQuestTypeIndex].quests">{{ index+1 }}</option></select>
+                <option v-for="(q, index) in selectedQuestions" :value="index+1">{{ index+1 }}</option></select>
         </div>
         <div class="storyopt">
             <button class="questset" v-bind:disabled="selectedQuest <= 1" v-on:click="selectedQuest--; changeQuest();">上一題</button>
-            <button class="questset" v-bind:disabled="selectedQuest >= allStories[selectedQuestTypeIndex].quests.length" v-on:click="selectedQuest++; changeQuest();">下一題</button>
+            <button class="questset" v-bind:disabled="selectedQuest >= selectedQuestions.length" v-on:click="selectedQuest++; changeQuest();">下一題</button>
             <button class="questset" v-on:click="showExplanation(quest.correct)">公布答案</button>
         </div>
         <div style="clear: left;"></div>
@@ -112,10 +122,11 @@ onMounted(() => {
             <span style="color:DarkSlateGray">&#9827;</span> {{ quest.clubs }} 
         </div>
         <div class="auctiongrid">
-            <auction-box v-model:board_num="quest.board_num" v-model:auction="quest.auction" v-model:lastBid="Explanation[2]" v-model:colorLastBid="explanationColor"/>
+            <auction-box v-model:board_num="quest.board_num" v-model:auction="quest.auction" v-model:lastBid="Explanation[2]" :color-last-bid="explanationColor"/>
         </div>
         <div>
-            <p>{{ typeof quest.description === "string" ? quest.description : "" }}</p>
+            <p>選擇題庫與題號，依手牌和叫序作答，再查看叫品解說。</p>
+            <p v-if="quest.description">{{ typeof quest.description === "string" ? quest.description : "" }}</p>
         </div>
         <div>
             <bidding-box v-bind:onClick="showExplanation" v-bind:showOnClick="textAuction" v-model:selectedLevel="selectedLevel" v-model:auction="quest.auction" ref="bbox"/>

@@ -54,10 +54,14 @@ import replaceSuitSigns from '~/modules/replaceSuitSigns';
 import genTOC from '~/modules/genTOC';
 const article = useTemplateRef('Article');
 const toc = useState('toc');
-const title = useState('title');
+
+usePageSeo({
+  title: '特殊自然制：5542 開叫與後續',
+  description: '介紹 5542 自然制的低花選擇、無王開叫，以及高花和低花開叫後的叫牌約定。',
+  canonicalPath: '/natural/',
+});
 
 onMounted(() => {
-    title.value = "自然制";
     replaceSuitSigns(article.value);
     genTOC(toc);
 });

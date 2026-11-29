@@ -16,6 +16,7 @@
 </template>
 
 <script setup lang="ts">
+import type { CSSProperties } from 'vue';
 import markGlossaryTerms from '~/utils/markGlossaryTerms';
 
 const props = defineProps<{ article: HTMLElement | null }>();
@@ -23,7 +24,7 @@ const popupId = useId();
 const popup = useTemplateRef<HTMLElement>('popup');
 const activeTerm = shallowRef<HTMLButtonElement | null>(null);
 const activeDefinition = ref('');
-const popupPosition = ref({ top: '0px', left: '0px', visibility: 'hidden' });
+const popupPosition = ref<CSSProperties>({ top: '0px', left: '0px', visibility: 'hidden' });
 let triggers = new Map<HTMLButtonElement, string>();
 let pinned = false;
 

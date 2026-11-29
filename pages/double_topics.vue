@@ -215,14 +215,18 @@ import genTOC from '~/modules/genTOC';
 const article = useTemplateRef('Article');
 const toc = useState('toc');
 
-const title = useState('title');
 const topic = useState('topic');
+
+usePageSeo({
+  title: '橋牌競叫中的賭倍：技術性與負賭倍',
+  description: '比較技術性賭倍與負賭倍，整理開叫者、答叫者及爭叫方同伴的後續叫牌。',
+  canonicalPath: '/double_topics/',
+});
 
 onMounted(() => {
   replaceSuitSigns(article.value);
   genTOC(toc);
   topic.value = "Tự Nhiên Chế";
-  title.value = "CMBC 自然制";
 });
 </script>
 <style scoped>

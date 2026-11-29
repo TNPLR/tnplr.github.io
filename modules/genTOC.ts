@@ -1,7 +1,7 @@
 import type { TocElement } from "../type/type";
 
 function genTOC(toc: Ref<TocElement[]>) {
-    if (!process.client) {
+    if (!import.meta.client) {
         return;
     }
     toc.value = [];

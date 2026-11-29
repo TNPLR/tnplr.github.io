@@ -2,7 +2,7 @@
     <article ref="Article" class="beginner-guide">
         <div class="introduction">
             <h2 id="introduction">新手教學：前七次社課講義</h2>
-            <p>橋牌之趣，在於兩人各持一手未盡相同的牌，僅憑有限的叫品與出牌，逐步推知彼此的力量，合力完成一項共同的目標。初學之時，叫品繁多，難免有無從措手之感；惟制度雖有細節，其思考仍有脈絡可循。本文以 <NuxtLink to="/cmbc">CMBC 自然制</NuxtLink>為基礎，依七次社課的次序，先說明遊戲如何進行，再由開叫、答叫而至再叫與競叫，使讀者得以循序建立一套可以反覆運用的判斷方法。</p>
+            <p>橋牌之趣，在於兩人各持一手未盡相同的牌，僅憑有限的叫品與出牌，逐步推知彼此的力量，合力完成一項共同的目標。初學之時，叫品繁多，難免有無從措手之感；惟制度雖有細節，其思考仍有脈絡可循。本文以 <NuxtLink to="/cmbc/">CMBC 自然制</NuxtLink>為基礎，依七次社課的次序，先說明遊戲如何進行，再由開叫、答叫而至再叫與競叫，使讀者得以循序建立一套可以反覆運用的判斷方法。</p>
             <p>本文所述叫牌含義，多屬同伴間的「約定」，與人人均須遵守的「規則」有別。例如不能任意不跟牌，是規則；1NT 開叫表示 15–17 點，則是本制度的約定。學習時宜先明其所以然，再記其細節，毋須以一次背熟所有表格為務。</p>
             <p>各課以約兩小時為度，可依序安排複習十五分鐘、講解三十五分鐘、引導練習十五分鐘、實戰四十五分鐘及檢討十分鐘。初期練習除另有註明外，均假設對手不介入叫牌，且答叫者未曾 Pass。叫序以「－」連接同伴的叫品，省略對手的 Pass；括號內的叫品則屬敵方。</p>
             <table>
@@ -343,10 +343,10 @@
             <h3 id="further-reading">下一步</h3>
             <p>各課練習均可依「已知資訊 → 配合 → 力量與目標 → 叫品 → 是否迫叫」書寫解析。熟悉本文後，可對照下列文章補充後續；滿貫、第四新花迫叫、新低花迫叫、短門支持及複雜競叫，毋須在前七課一併記熟。</p>
             <ul>
-                <li><NuxtLink to="/cmbc">CMBC 自然制</NuxtLink>：開叫、低花後續、1NT 後續、競叫及首攻信號的主要依據。</li>
-                <li><NuxtLink to="/natural">特殊自然制</NuxtLink>：其中「高花開叫與其後續」為本文高花答叫架構的依據；該頁其他低花內容另有安排，不宜與 CMBC 混用。</li>
-                <li><NuxtLink to="/story">自然制練習區</NuxtLink>：先選開叫、高花答叫、低花答叫與 1NT 答叫；題庫亦含進階題，不必依題號一次做完。</li>
-                <li><NuxtLink to="/double_topics">有關於 Double</NuxtLink>：待能辨認基本技術性賭倍後，再學不同叫序中的賭倍含義。</li>
+                <li><NuxtLink to="/cmbc/">CMBC 自然制</NuxtLink>：開叫、低花後續、1NT 後續、競叫及首攻信號的主要依據。</li>
+                <li><NuxtLink to="/natural/">特殊自然制</NuxtLink>：其中「高花開叫與其後續」為本文高花答叫架構的依據；該頁其他低花內容另有安排，不宜與 CMBC 混用。</li>
+                <li><NuxtLink to="/story/">自然制練習區</NuxtLink>：先選開叫、高花答叫、低花答叫與 1NT 答叫；題庫亦含進階題，不必依題號一次做完。</li>
+                <li><NuxtLink to="/double_topics/">有關於 Double</NuxtLink>：待能辨認基本技術性賭倍後，再學不同叫序中的賭倍含義。</li>
             </ul>
         </div>
         <GlossaryPopup :article="article" />
@@ -869,11 +869,15 @@ const minorResponseQuestions: Quest[] = [
 ];
 
 const toc = useState<TocElement[]>('toc', () => []);
-const title = useState('title');
 const topic = useState('topic');
 
-title.value = '新手教學｜CMBC 自然制';
 topic.value = '新手教學';
+
+usePageSeo({
+  title: '橋牌新手教學與叫牌練習',
+  description: '依七次社課循序學習橋牌規則、開叫、答叫、再叫與競叫，搭配手牌解析和互動小測驗。',
+  canonicalPath: '/beginner/',
+});
 
 onMounted(() => {
     if (!article.value) return;
