@@ -34,7 +34,7 @@ README 仍引用不存在的 `vue-bidpage/src/components`，不能作為現行�
 
 | 路由 | 原始檔／用途 |
 | --- | --- |
-| `/` | `pages/index.vue` 輸出零秒 meta refresh 與備援連結，目標皆為 `/cmbc/`，停用 JavaScript 時仍可轉址。 |
+| `/` | `pages/index.vue` 使用預設 layout 的站名與橫向選單，透過頁面 metadata 隱藏文章目錄，提供 CMBC 自然制、新手教學與叫牌練習區三個入口。入口在桌面並排，在手機版垂直排列。 |
 | `/cmbc/` | `pages/cmbc.vue`：CMBC 自然制。 |
 | `/beginner/` | `pages/beginner.vue`：前七次社課的新手講義，包含叫牌思考方法、牌例解析、開叫及術語速查；自然制選單提供入口。高花答叫參照 `naturalMajor.vue` 的迫叫 1NT／二蓋一架構。 |
 | `/natural/` | `pages/natural.vue`：特殊自然制，組合 `balMinor`、`naturalMajor`。 |

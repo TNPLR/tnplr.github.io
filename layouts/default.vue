@@ -6,6 +6,7 @@ const tocExpanded = ref(true);
 
 const toc = useState<TocElement[]>('toc', () => []);
 const router = useRouter();
+const showArticleToc = computed(() => router.currentRoute.value.meta.articleToc !== false);
 
 // Clear the previous article's headings before the new page mounts.
 watch(() => router.currentRoute.value.path, () => {
@@ -41,12 +42,12 @@ onUnmounted(() => {
 
 <template>
   <header>
-    <h1 class="topic"><NuxtLink to="/cmbc/">CMBC 醫橋橋牌教學</NuxtLink></h1>
+    <h1 class="topic"><NuxtLink to="/">CMBC 醫橋橋牌教學</NuxtLink></h1>
   </header>
   <button id="topbutton" v-on:click="goToTop" v-show="topbuttonshow"><img style="width: 28px;" src="/arrow_upward.svg" alt="up arrow"></button>
   <div>
         <ul id="horizontal-nav">
-            <li class="toc-toggle-item">
+            <li v-if="showArticleToc" class="toc-toggle-item">
                 <button
                     type="button"
                     class="toc-toggle"
@@ -86,7 +87,7 @@ onUnmounted(() => {
             <li><NuxtLink to="/story/">練習區</NuxtLink></li>
         </ul>
     </div>
-  <section :class="{ 'toc-collapsed': !tocExpanded }">
+  <section v-if="showArticleToc" :class="{ 'toc-collapsed': !tocExpanded }">
     <nav v-show="tocExpanded" id="article-toc" class="article-toc" aria-label="文章目錄">
       <div id="article-toc-list">
         <ul ref="tocList">
@@ -96,6 +97,7 @@ onUnmounted(() => {
     </nav>
     <slot />
   </section>
+  <slot v-else />
   <footer>
     僅供非商業橋牌教學使用。2024年製作。
   </footer>
