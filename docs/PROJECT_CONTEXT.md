@@ -15,8 +15,8 @@
 
 | 位置 | 責任 |
 | --- | --- |
-| `app.vue` | 以 `NuxtLayout` 包住 `NuxtPage`。 |
-| `nuxt.config.ts` | 全站 head 載入 Google tag（`G-CF4PHZ3M6F`），初始化 `dataLayer` 與 `gtag`；實際事件接收須於部署後在 GA 驗證。 |
+| `app.vue` | 以 `NuxtLayout` 包住 `NuxtPage`，並提供共用流量分析偏好設定。 |
+| `components/AnalyticsConsent.vue` | Basic Consent Mode 草稿。瀏覽器只在同意後載入 Google tag（`G-CF4PHZ3M6F`），以 Cookie 記住選擇 180 天。撤回時停用 GA、清除分析 Cookie 並重新載入頁面。 |
 | `pages/` | 檔案路由、教學文章、練習及產生器。 |
 | `composables/usePageSeo.ts` | 輸出頁面標題、摘要、canonical 或 robots 指令。 |
 | `layouts/default.vue` | 頁首、導覽選單、文章目錄、回頂端按鈕與頁尾。 |
